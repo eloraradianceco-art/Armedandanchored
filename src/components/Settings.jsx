@@ -397,11 +397,12 @@ export default function Settings({ profile, userId, weapons, entries, lightMode,
             </FoldRow>
             <FoldRow C={C} id="set-support" emoji="🛟" title="Reviews & Support" sub="Leave a review or email us">
               <div style={{ padding: '0 4px' }}>
-            <Row icon="✉️" label={profile?.email || 'Your account'}>
-              <span style={{ fontSize: 15, color: C.muted }}>Lifetime Access ✦</span>
+            {/* Restored 2026-11-30: folding Settings into rows (4c1ad6c) dropped these two buttons and repeated the email row. */}
+            <Row icon="💬" label="Ratings & Reviews">
+              <button onClick={() => setShowReviews(true)} style={{ background: C.goldF, border: `1px solid ${C.goldB}`, color: C.gold, padding: '6px 16px', borderRadius: 10, fontSize: 12, fontFamily: "'Cinzel',Georgia,serif", cursor: 'pointer', letterSpacing: '0.06em', textDecoration: 'none', display: 'inline-block' }}>Open</button>
             </Row>
-            <Row icon="✉️" label={profile?.email || 'Your account'}>
-              <span style={{ fontSize: 15, color: C.muted }}>Lifetime Access ✦</span>
+            <Row icon="🛟" label="Email Support" border={false}>
+              <a href="mailto:support@eloraradiance.com" style={{ background: C.goldF, border: `1px solid ${C.goldB}`, color: C.gold, padding: '6px 16px', borderRadius: 10, fontSize: 12, fontFamily: "'Cinzel',Georgia,serif", cursor: 'pointer', letterSpacing: '0.06em', textDecoration: 'none', display: 'inline-block' }}>Contact</a>
             </Row>
               </div>
             </FoldRow>

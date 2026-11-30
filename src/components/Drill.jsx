@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { speak as readAloud, stopSpeaking, silentSwitchMayMute } from "../speech.js";
+import { askForRatingOnce } from '../native';
 
 /* ─────────────────────────────────────────────────────────────
    ARMED & ANCHORED — DAILY DRILL + UNDER ATTACK
@@ -289,6 +290,14 @@ export default function Drill({ weapons, entries = [], getFor, setFor, onDeclare
   const [pick, setPick] = useState(null);
   useEffect(() => { setPick(null); }, [today]);   // a "Change" pick lasts for the day it was made
   const todayWeapon = pick ? byId(pick) : suggested;
+
+  /* ---- App Store rating: once, after a finished Daily Drill, once drills are on three different days ---- */
+  const drillDayCount = Object.keys(drillDays).length;
+  useEffect(() => {
+    if (!done || done.flow === "sos" || drillDayCount < 3) return;
+    const t = setTimeout(() => { askForRatingOnce(); }, 1200);
+    return () => clearTimeout(t);
+  }, [done, drillDayCount]);
 
   /* ---- toast ---- */
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 2600); return () => clearTimeout(t); }, [toast]);

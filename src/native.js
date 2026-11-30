@@ -7,6 +7,7 @@ import { Preferences } from '@capacitor/preferences'
 import { StatusBar, Style } from '@capacitor/status-bar'
 import { Purchases } from '@revenuecat/purchases-capacitor'
 import { TextToSpeech } from '@capacitor-community/text-to-speech'
+import { InAppReview } from '@capacitor-community/in-app-review'
 import { setNativeSpeaker } from './speech.js'
 
 export const isNative = Capacitor.isNativePlatform()
@@ -118,4 +119,24 @@ export async function storeBuy(userId, pkg) {
 export async function storeRestore(userId) {
   if (!(await storeSignIn(userId))) return false
   try { return unlocked((await Purchases.restorePurchases())?.customerInfo) } catch { return false }
+}
+
+// App Store ratings (2026-11-30). The app's own Ratings & Reviews screen feeds the website and never reaches the
+// App Store, so the app also asks for an App Store rating in the two ways Apple allows:
+// 1. A "Rate on the App Store" row in Settings that opens Apple's Write a Review page when the person taps it.
+// 2. Apple's own rating prompt, asked once, on the done screen of a Daily Drill after drills on three different days.
+//    Apple decides whether it actually appears (at most three times a year, never in TestFlight builds).
+export const APP_STORE_ID = '6838373927'
+export const APP_STORE_REVIEW_URL = `https://apps.apple.com/app/id${APP_STORE_ID}?action=write-review`
+const RATING_ASKED_KEY = 'aa_rating_prompt_asked'
+export async function askForRatingOnce() {
+  const test = typeof window !== 'undefined' ? window.__AA_TEST_REVIEW__ : null   // browser checks only
+  if (!isNative && !test) return false
+  try {
+    const store = test ? test.store : Preferences
+    if ((await store.get({ key: RATING_ASKED_KEY })).value) return false
+    await store.set({ key: RATING_ASKED_KEY, value: new Date().toISOString() })
+    if (test) await test.request(); else await InAppReview.requestReview()
+    return true
+  } catch { return false }
 }

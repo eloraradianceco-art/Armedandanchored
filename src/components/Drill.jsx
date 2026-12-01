@@ -603,6 +603,8 @@ const CSS = `
 .dr-dtitle{font-family:Cinzel,Georgia,serif;font-size:29px!important;line-height:1.2;font-weight:600;color:var(--ink);margin-bottom:10px!important}
 .dr-dsub{font-size:19px;color:var(--muted);margin-bottom:22px!important;max-width:34ch}
 .dr-done .dr-arsenal{margin-top:2px}
+/* Buttons grow to fill a row (.dr-btn{flex:1}); on this top-to-bottom screen that stretched Done into a tall block. */
+.dr-done .dr-btn{flex:none}
 .dr-done .dr-meta{margin-bottom:24px!important}
 .dr-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:17px;max-width:88vw;width:max-content;z-index:1100;text-align:center}
 
